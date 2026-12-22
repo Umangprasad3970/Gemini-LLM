@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisQA — Autonomous AI Web Application Testing Platform</title>
+    <meta name="description" content="Paste your URL and let autonomous AI discover, test, validate, and report all functionality, responsive design, and integration chains.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">AEGIS<span class="highlight">QA</span></span>
+                    <span class="brand-badge">Autonomous AI Engine</span>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <div class="status-pill" id="system-status-pill">
+                    <span class="pulse-dot"></span>
+                    <span id="system-status-text">Engine Ready</span>
+                </div>
+                <button type="button" class="nav-link nav-btn" id="btn-view-logs">System Logs</button>
+                <a href="/docs" target="_blank" class="nav-link" id="nav-api-docs">API Swagger</a>
+                <a href="/api/v1/system/health" target="_blank" class="nav-link" id="nav-health">Health</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        
+        <!-- Hero Launchpad Section -->
+        <section class="hero-section" id="launchpad-section">
+            <div class="hero-badge">AI Web Quality Assurance Platform • v1.0 Specification</div>
+            <h1 class="hero-headline">Paste Your URL.<br><span class="gradient-text">Autonomous AI Tests Everything.</span></h1>
+            <p class="hero-subline">Discovers pages, maps interactive DOM controls, synthesizes heuristic & AI test suites, executes headless Playwright sessions, and generates evidence-backed audit reports.</p>
+
+            <form class="audit-card" id="audit-form">
+                <div class="input-main-group">
+                    <div class="url-input-wrapper">
+                        <span class="input-icon">🌐</span>
+                        <input type="url" id="target-url" placeholder="https://yourwebsite.com" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn-primary" id="start-audit-btn">
+                        <span class="btn-icon">⚡</span>
+                        <span>Start Autonomous Audit</span>
+                    </button>
+                </div>
+
+                <div class="config-grid">
+                    <div class="config-item">
+                        <label for="domain-scope">Approved Domain Scope</label>
+                        <input type="text" id="domain-scope" placeholder="Auto-inferred (e.g. example.com)" required>
+                    </div>
+
+                    <div class="config-item">
+                        <label for="domain-industry">Industry / Business Profile</label>
+                        <select id="domain-industry">
+                            <option value="E-Commerce">E-Commerce (Catalog, Cart, Checkout)</option>
+                            <option value="SaaS / Dashboard">SaaS / Dashboard (Workflows, Metrics)</option>
+                            <option value="Healthcare">Healthcare (HIPAA, Appointments)</option>
+                            <option value="Banking / FinTech">Banking / FinTech (Transfers, 2FA)</option>
+                            <option value="Portfolio / Blog">Portfolio / Blog (Content, SEO)</option>
+                            <option value="Education">Education (Courses, Assessments)</option>
+                            <option value="Travel / Hospitality">Travel / Hospitality (Bookings)</option>
+                            <option value="Government">Government (WCAG AAA, Forms)</option>
+                        </select>
+                    </div>
+
+                    <div class="config-item">
+                        <label for="crawl-depth">Max Pages to Crawl: <span id="pages-val">5</span></label>
+                        <input type="range" id="crawl-depth" min="2" max="15" value="5">
+                    </div>
+
+                    <div class="config-item">
+                        <label for="safety-mode">Safety Policy</label>
+                        <select id="safety-mode">
+                            <option value="READ_ONLY">Safe Read-Only (Skips Destructive Actions)</option>
+                            <option value="SAFE_SYNTHETIC">Safe Synthetic (Fills Safe Mock Inputs)</option>
+                        </select>
+                    </div>
+
+                    <div class="config-item" style="grid-column: 1 / -1;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="allow-local" style="width: auto;">
+                            <span>Allow Localhost / Loopback targets (<code>localhost</code>, <code>127.0.0.1</code>)</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Recent Audits History -->
+            <div class="content-card history-card" id="history-card" style="display: none; margin-top: 2rem; text-align: left;">
+                <div class="card-header-flex">
+                    <h3>Recent Audits</h3>
+                    <button type="button" class="btn-secondary btn-sm" id="btn-refresh-history">Refresh</button>
+                </div>
+                <div class="category-table-wrapper">
+                    <table class="data-table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Date</th>
+                                <th>Tests</th>
+                                <th>Issues</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Pipeline Progress Section (Initially Hidden) -->
+        <section class="progress-section" id="progress-section" style="display: none;">
+            <div class="section-header">
+                <h2>AI Testing Engine Active</h2>
+                <span class="run-id-badge" id="live-audit-id">Job ID: ...</span>
+            </div>
+
+            <!-- Stepper Indicators -->
+            <div class="pipeline-stepper">
+                <div class="step-node active" id="step-node-1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Scope & SSRF</div>
+                </div>
+                <div class="step-connector" id="step-conn-1"></div>
+                <div class="step-node" id="step-node-2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">DOM Discovery</div>
+                </div>
+                <div class="step-connector" id="step-conn-2"></div>
+                <div class="step-node" id="step-node-3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">AI Scenarios</div>
+                </div>
+                <div class="step-connector" id="step-conn-3"></div>
+                <div class="step-node" id="step-node-4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Browser Execution</div>
+                </div>
+                <div class="step-connector" id="step-conn-4"></div>
+                <div class="step-node" id="step-node-5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Scoring & Report</div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-fill" style="width: 10%;"></div>
+            </div>
+
+            <div class="progress-meta">
+                <div class="progress-message" id="progress-message">Initializing autonomous testing pipeline...</div>
+                <div class="progress-percentage" id="progress-percentage">10%</div>
+            </div>
+
+            <div class="live-ticker-box" id="live-ticker-box">
+                <div class="ticker-dot"></div>
+                <span id="ticker-text">Connecting to headless browser cluster on localhost...</span>
+            </div>
+        </section>
+
+        <!-- Executive Report Viewer Section (Initially Hidden) -->
+        <section class="report-section" id="report-section" style="display: none;">
+            <div class="report-header-card">
+                <div class="report-titles">
+                    <span class="report-tag">EXECUTIVE QA AUDIT REPORT</span>
+                    <h2 id="rep-project-name">Project Name</h2>
+                    <div class="rep-meta-line">
+                        <span>Target: <a href="#" target="_blank" id="rep-target-url">https://example.com</a></span>
+                        <span>•</span>
+                        <span>Scope: <strong id="rep-scope">example.com</strong></span>
+                        <span>•</span>
+                        <span>Completed: <span id="rep-date">Just now</span></span>
+                    </div>
+                </div>
+
+                <div class="grade-badge-container">
+                    <div class="grade-circle" id="rep-grade-badge">A</div>
+                    <div class="grade-score-caption">
+                        <span class="score-num" id="rep-score-num">92</span><span class="score-den">/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report KPI Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Tests Executed</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-sub">Deterministic + AI Inferred</div>
+                </div>
+                <div class="stat-card stat-pass">
+                    <div class="stat-label">Passed</div>
+                    <div class="stat-value" id="stat-passed">0</div>
+                    <div class="stat-sub">100% Assertion Match</div>
+                </div>
+                <div class="stat-card stat-fail">
+                    <div class="stat-label">Failed Assertions</div>
+                    <div class="stat-value" id="stat-failed">0</div>
+                    <div class="stat-sub">Defects Documented</div>
+                </div>
+                <div class="stat-card stat-notrun">
+                    <div class="stat-label">Not Run</div>
+                    <div class="stat-value" id="stat-notrun">0</div>
+                    <div class="stat-sub">Safety Policy Exclusions</div>
+                </div>
+            </div>
+
+            <!-- Category Scorecard -->
+            <div class="content-card">
+                <h3>Category Quality Scorecard</h3>
+                <div class="category-table-wrapper">
+                    <table class="data-table" id="category-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Weight</th>
+                                <th>Score Progress</th>
+                                <th>Passed</th>
+                                <th>Failed</th>
+                                <th>Not Run</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Defect Findings & Remediation -->
+            <div class="content-card">
+                <div class="card-header-flex">
+                    <h3>Identified Defects & Remediation Code</h3>
+                    <div class="findings-count-pill" id="findings-count-pill">0 Issues</div>
+                </div>
+
+                <div id="findings-container">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Evidence Screenshots Gallery -->
+            <div class="content-card" id="evidence-card" style="display: none;">
+                <div class="card-header-flex">
+                    <h3>Captured Browser Evidence</h3>
+                    <div class="findings-count-pill" id="evidence-count-pill">0 Screenshots</div>
+                </div>
+                <div class="evidence-grid" id="evidence-grid"></div>
+            </div>
+
+            <!-- Scope & Safety Exclusions -->
+            <div class="content-card">
+                <h3>Audit Boundaries & Safety Exclusions</h3>
+                <ul class="exclusions-list" id="exclusions-list">
+                    <li>SSRF boundary strictly enforced.</li>
+                    <li>Read-only mode active: State mutations and financial transactions were bypassed.</li>
+                </ul>
+            </div>
+
+            <!-- Report Action Buttons -->
+            <div class="report-actions-row">
+                <button class="btn-secondary" id="btn-download-html">
+                    <span>📄 Download Standalone HTML</span>
+                </button>
+                <button class="btn-secondary" id="btn-download-json">
+                    <span>💾 Export JSON Artifact</span>
+                </button>
+                <button class="btn-primary" id="btn-audit-another">
+                    <span>🔄 Audit Another Website</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- System Logs Modal -->
+    <div class="modal-backdrop" id="logs-modal" style="display: none;">
+        <div class="modal-panel">
+            <div class="card-header-flex" style="margin-bottom: 1rem;">
+                <h3>System Event Logs</h3>
+                <button type="button" class="btn-secondary btn-sm" id="btn-close-logs">Close</button>
+            </div>
+            <div class="logs-list" id="logs-list">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>AegisQA — Autonomous Quality Assurance Platform • Engineered according to v1.0 Specifications</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

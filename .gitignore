@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+
+# Local SQLite & generated storage/logs
+*.db
+*.db-wal
+*.db-shm
+backend/qa_platform.db*
+backend/logs/
+backend/storage/
+
+# Environment & IDE
+.env
+.env.*
+.neon
+node_modules/
+.vercel/
+.vscode/
+.idea/
+.neon
+node_modules/
