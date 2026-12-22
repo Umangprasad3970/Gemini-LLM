@@ -23,3 +23,5 @@ node_modules/
 .idea/
 .neon
 node_modules/
+
+.vercel
