@@ -36,7 +36,7 @@ app.add_middleware(
 # Mount API V1 routes
 app.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
 
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 
 FRONTEND_DIR = settings.BASE_DIR.parent / "frontend"
 
@@ -46,6 +46,29 @@ if FRONTEND_DIR.exists():
 
 # Mount local artifacts storage for direct screenshot / trace inspection
 app.mount("/artifacts", StaticFiles(directory=str(settings.ARTIFACTS_DIR)), name="artifacts")
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots_txt():
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+        "Sitemap: https://gemini-llm-mu.vercel.app/sitemap.xml\n"
+    )
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        "    <loc>https://gemini-llm-mu.vercel.app/</loc>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    return Response(content=xml, media_type="application/xml")
 
 @app.get("/")
 def root():
